@@ -1,0 +1,8 @@
+services:
+  backend:
+    build:
+      target: dev #change from 'dev' to 'prod' and put in the production compose
+    ports:
+      - "3000:3000"
+    command: npm run dev
+
