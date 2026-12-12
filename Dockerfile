@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine3.23 AS base
+FROM node:26.15.0-alpine3.25 AS base
 
 WORKDIR /app-backend
 
