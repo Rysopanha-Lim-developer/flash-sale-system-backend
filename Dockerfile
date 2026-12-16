@@ -10,9 +10,16 @@ RUN npm ci
 COPY . .
 CMD ["npm", "run", "dev"]
 
-# Production stage (omits devDependencies)
-FROM base AS prod
-RUN npm ci --omit=dev
+# Build stage
+FROM base AS builder
+RUN npm ci
 COPY . .
 RUN npm run build
-CMD ["npm", "start"]
+
+# Production stage (omits devDependencies)
+FROM base AS prod
+ENV NODE_ENV=production
+RUN npm ci --omit=dev
+COPY --from=builder /app-backend/dist ./dist
+EXPOSE 3000
+CMD ["node", "dist/index.js"]

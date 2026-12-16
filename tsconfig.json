@@ -32,19 +32,13 @@
     // "noFallthroughCasesInSwitch": true,
     // "noPropertyAccessFromIndexSignature": true,
 
-    //Pathes
+    // Path alias: "@/db/pool.js" -> src/db/pool.ts (types only; see CLAUDE.md for runtime)
     "paths": {
-      "@/*": ["./*"],
-      "@/app/*": ["/app/*"],
-      "@/components/*": ["/components/*"],
-      "@/features/*": ["/features/*"],
-      "@/lib/*": ["/lib/*"],
-      "@/hooks/*": ["/hooks/*"]
+      "@/*": ["./src/*"]
     },
 
     // Recommended Options
     "strict": true,
-    "jsx": "react-jsx",
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
