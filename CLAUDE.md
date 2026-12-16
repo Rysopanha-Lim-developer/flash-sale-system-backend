@@ -58,7 +58,8 @@ host: k6 run src/k6/loadtest.ts
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
         |  (not wired yet: no pg driver, no DB code)
         v
-[postgres container] postgres:18.7-alpine3.24, port 5432 inside the compose network only
+[postgres container] postgres:18.7-alpine3.24, backend reaches it at postgres:5432 (compose network)
+   dev only: also published to the host as 5432:5432 on all interfaces (Known issues #4)
    data: volume pgdata -> /var/lib/postgresql (the right mount path for Postgres 18)
    healthcheck: pg_isready; backend waits for service_healthy
 ```
@@ -84,7 +85,7 @@ docker compose up --build --watch
 ```bash
 docker compose up --build --watch
 ```
-Prod build (currently broken, see Known issues #1):
+Prod build (fixed and tested 2026-12-16, see Known issues #1):
 ```powershell
 docker compose -f compose.yaml -f compose.prod.yaml up --build
 ```
@@ -141,9 +142,10 @@ k6 run src/k6/loadtest.ts
 5. **`@/*` alias (maps to `src/*`) works for `tsc` and `tsx` only.** `tsc` doesn't rewrite it, so
    `node dist/...` fails with "Cannot find package '@/...'" (tested 2026-12-16). **Deferred to before Phase 3a (Panha).**
 6. ~~k6 script in the image~~ **Fixed 2026-12-16:** `.dockerignore` lists `./src/k6`; image has no `src/k6` or
-   `dist/k6` (tested). Host `tsc` still compiles it into the local `dist/`.
+   `dist/k6` (tested). Host `tsc` still compiles it into the local `dist/`, which is in `.gitignore` and
+   `.dockerignore` (added 2026-12-16).
 7. **The k6 script is a warm-up, not the benchmark.** It uses 100 VUs for 60 s on `GET /` with p95 < 500,
    p99 < 1000 and failures < 1%. The Phase 0 benchmark needs an arrival-rate executor (2,000/s for 5 s) and
    the Phase 0 thresholds.
 8. `main: index.js` and the `test` script are npm-init placeholders (`nodemon` and `ts-node` removed 2026-12-16).
-9. Uncommitted work: the `@types/k6` addition in package.json and package-lock.json, `src/k6/`, and this file.
+9. ~~Uncommitted work: `@types/k6`, `src/k6/`, and this file~~ **Resolved:** committed in `cb2035d`.
