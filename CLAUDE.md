@@ -4,26 +4,20 @@ Learning project. Concert ticket rush: **1,000 tickets, 10,000 users arriving at
 Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and after each fix.
 Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 
-**Source of truth for plans and decisions:** Flash Sale Project Plan doc
-https://claude.ai/artifact/28r156G9tgNoJAyG4Zbp6i
-If this file disagrees with the doc, the doc wins. Say what differed.
-
 ## How to work in this repo
-- Panha designs the endpoints, database and flow, and writes the code. Claude reviews, pushes back and gives hints
-  first. Claude writes code only when asked.
-- Commands: Windows PowerShell first, then the bash version.
 - Build the simplest version, measure it, then fix only what the measurement shows. Redis, queues, rate limiting
   and Nginx come in only after a k6 run shows the problem they solve.
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-16)
+## Current phase (as of 2026-12-20)
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **not started**. The code is still the Express "hello" scaffold.
 - Phase 1 goal: Express + Postgres in Docker Compose, one buy endpoint that counts winner rows and then inserts
   (two separate steps). Run k6 and show that it **oversells**. That is the "before" result.
 - Phase 1 next steps:
-  1. Data model settled (2026-12-16, see below). Pick a migration approach.
+  1. Data model settled (2026-12-16, table renamed to `winners` 2026-12-20). Migration approach decided
+     (2026-12-18, see below). Write the migration runner and the first SQL files.
   2. Add `pg` (node-postgres), connect using the env vars plus the password secret file.
   3. Build `POST /events/:eventId/tickets`.
   4. Write the Phase 1 k6 script (arrival-rate executor) and check the DB for overselling.
@@ -36,6 +30,7 @@ Flash-sale-system/
 │   ├── src/
 │   │   ├── index.ts          Express 5 app: cors + json, GET / only, port 3000 (hard-coded)
 │   │   └── k6/loadtest.ts    k6 warm-up script (GET /), run from the host
+│   ├── docs/adr/             Architecture Decision Records (index: README.md)
 │   ├── secrets/db_password.txt   Postgres password (git- and docker-ignored)
 │   ├── .env                  POSTGRES_USER, POSTGRES_DB, POSTGRES_URL (git- and docker-ignored)
 │   ├── compose.yaml          services: backend + postgres, volume pgdata, secret db_password
@@ -112,22 +107,41 @@ k6 run src/k6/loadtest.ts
 - The password lives only in `secrets/db_password.txt` and is mounted at `/run/secrets/db_password`.
 - Never commit `.env` or `secrets/`, and never print their values.
 
-## Settled decisions (Phase 0, details in the doc)
+## Settled decisions (Phase 0, details in `docs/adr/`)
 - 1 ticket per user per event, enforced by the database. Payment simulated, always succeeds. No hold on unpaid tickets.
 - Endpoint: `POST /events/{eventUUID}/tickets`, user id in the JSON body (k6-generated ids like `user-1`).
   From Phase 4 the user id comes from a JWT verified with `jose`.
-- Status codes: won 200 · sold out 422 (only for sold out) · bad input / invalid UUID 400.
+- Status codes: won 200 · sold out 422 (only for sold out) · bad input / invalid UUID 400 · valid UUID but no such event 404.
   A winner who retries gets the **same ticket** back (idempotency by user id).
 - Benchmark: 2,000 req/s for 5 s (10,000 requests). Targets: p95 < 1000 ms, p90 < 500 ms, failure rate < 5%.
   Failures = 5xx, 400, 404, timeouts, connection errors. A sold-out 422 is **not** a failure.
 - Only the 1,000 winners are stored. The limit is counted in the database (never only in memory).
   - Phase 1: `SELECT count(*) ... WHERE event_id = $1`, compare with 1,000, then insert. Expected to oversell.
   - Phase 2: `remaining` column on `events`, `UPDATE ... SET remaining = remaining - 1 WHERE id = $1 AND
-    remaining > 0 RETURNING remaining` in the same transaction as the winner insert.
-- Data model v1: `events` (id PK, name); `users` (user id, ticket id, event id FK). Only winners are stored.
+    remaining > 0 RETURNING remaining` in the same transaction as the winner insert, plus `CHECK (remaining >= 0)`.
+- Data model v1: `events` (id PK, name); `winners` (user id, ticket id, event id FK). Only winners are stored.
 - **Decided 2026-12-16:** in Phases 1-2 the key is the pair **(event_id, user_id)**; `user_id` alone is NOT a PK.
   A separate users table with `user_id` PK comes with login and the later data model (Panha has a draft;
   review it when that phase starts).
+- **Decided 2026-12-20:** the winner table is named `winners`, not `users` (renamed before any migration ran),
+  so the name `users` stays free for the login table.
+
+## Migrations (decided 2026-12-18, tracking table 2026-12-19, ADRs 0014-0015)
+- Numbered SQL files (`001_...sql`), applied once each, in order, by Panha's own runner, written in TypeScript
+  with `pg` and run with `npm run migrate` (not init scripts: those run only on an empty data folder; not dbmate:
+  it hides the tracking logic Panha wants to write, and only the runner is thrown away when the ORM arrives).
+- Tracking table `schema_migrations`: `file_name` text PK (full name, not the prefix), `file_checksum` text not
+  null, `applied_at` timestamptz not null default `now()`. Each file and its tracking row commit in one
+  transaction; stop at the first failure.
+- Checksum mismatch on an applied file = stop with exit code 1, never reapply. Applied files are frozen:
+  changes go in a new file (unpushed local-only files may be edited, then reset the local DB).
+- The runner normalizes `\r\n` to `\n` before hashing (SHA-256, hex) and runs the normalized SQL. No `.gitattributes`
+  (revisit when a `.sh` runs in a container or a machine without `autocrlf` commits).
+- Migrate (structure), seed (starting data) and reset (clear winner rows) are separate jobs.
+
+## ADRs
+Decisions are also recorded one per file in `docs/adr/` (format in ADR 0001). When a decision is made or changed, add a new ADR (never rewrite an accepted one) and update the
+index in `docs/adr/README.md`.
 
 ## Known issues in the current setup (found 2026-12-16)
 1. ~~Prod image cannot build~~ **Fixed 2026-12-16:** `builder` stage + `COPY --from=builder /app-backend/dist ./dist`.

@@ -10,3 +10,5 @@ secrets/
 ./src/k6
 dist/
 dist
+docs/
+docs
