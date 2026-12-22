@@ -10,17 +10,23 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-20)
+## Current phase (as of 2026-12-22)
 - Phase 0 (requirements): **done** 2026-12-14.
-- Phase 1 (naive version): **not started**. The code is still the Express "hello" scaffold.
+- Phase 1 (naive version): **migration runner designed, not built yet**. The app code is still the Express "hello"
+  scaffold. `src/db/migrations/` exists but is empty, and the Dockerfile already copies it into the prod image.
 - Phase 1 goal: Express + Postgres in Docker Compose, one buy endpoint that counts winner rows and then inserts
   (two separate steps). Run k6 and show that it **oversells**. That is the "before" result.
 - Phase 1 next steps:
-  1. Data model settled (2026-12-16, table renamed to `winners` 2026-12-20). Migration approach decided
-     (2026-12-18, see below). Write the migration runner and the first SQL files.
-  2. Add `pg` (node-postgres), connect using the env vars plus the password secret file.
-  3. Build `POST /events/:eventId/tickets`.
-  4. Write the Phase 1 k6 script (arrival-rate executor) and check the DB for overselling.
+  1. Install `pg` and `@types/pg`. Write `src/db/db.ts`: one exported `Pool`, settings from the env vars, password
+     read from the `POSTGRES_PASSWORD_FILE` file.
+  2. Write `001_create_events.sql` and `002_create_winners.sql` in `src/db/migrations/`.
+  3. Write the runner `src/db/migrate.ts` (steps in ADR 0014) and its npm scripts: `migrate` (tsx, dev) and one for
+     production (`node dist/db/migrate.js`).
+  4. Seed one event (separate from migrations).
+  5. Check: `\dt` shows `events`, `winners` and `schema_migrations`; a second run applies nothing; the prod image
+     builds and contains `dist/db/migrations`.
+  6. Build `POST /events/:eventId/tickets`.
+  7. Write the Phase 1 k6 script (arrival-rate executor) and check the DB for overselling.
 
 ## Repo layout
 Two separate git repos sit side by side. There is no root repo and no shared compose file.
@@ -29,6 +35,7 @@ Flash-sale-system/
 ├── backend/                  <- this repo (remote: origin/main)
 │   ├── src/
 │   │   ├── index.ts          Express 5 app: cors + json, GET / only, port 3000 (hard-coded)
+│   │   ├── db/migrations/    numbered SQL migration files (empty so far)
 │   │   └── k6/loadtest.ts    k6 warm-up script (GET /), run from the host
 │   ├── docs/adr/             Architecture Decision Records (index: README.md)
 │   ├── secrets/db_password.txt   Postgres password (git- and docker-ignored)
@@ -126,7 +133,7 @@ k6 run src/k6/loadtest.ts
 - **Decided 2026-12-20:** the winner table is named `winners`, not `users` (renamed before any migration ran),
   so the name `users` stays free for the login table.
 
-## Migrations (decided 2026-12-18, tracking table 2026-12-19, ADRs 0014-0015)
+## Migrations (decided 2026-12-18 to 2026-12-22, ADRs 0014-0015)
 - Numbered SQL files (`001_...sql`), applied once each, in order, by Panha's own runner, written in TypeScript
   with `pg` and run with `npm run migrate` (not init scripts: those run only on an empty data folder; not dbmate:
   it hides the tracking logic Panha wants to write, and only the runner is thrown away when the ORM arrives).
@@ -137,6 +144,10 @@ k6 run src/k6/loadtest.ts
   changes go in a new file (unpushed local-only files may be edited, then reset the local DB).
 - The runner normalizes `\r\n` to `\n` before hashing (SHA-256, hex) and runs the normalized SQL. No `.gitattributes`
   (revisit when a `.sh` runs in a container or a machine without `autocrlf` commits).
+- Two passes: check every file first, then apply the new ones. If any applied file was edited, nothing is applied.
+- Runs inside the backend container (dev: `docker compose exec backend npm run migrate`). The host comes from
+  `POSTGRES_HOST`, never from `NODE_ENV`.
+- SQL files live in `src/db/migrations/` (synced by watch in dev, copied by the Dockerfile's prod stage).
 - Migrate (structure), seed (starting data) and reset (clear winner rows) are separate jobs.
 
 ## ADRs
