@@ -1,6 +1,6 @@
 # 0017. The database password comes from a Docker secret file that the app reads itself
 
-- Status: Accepted (app side to be built in Phase 1)
+- Status: Accepted (app side built 2026-12-23)
 - Date: 2026-12-16
 - Phase: setup, finished in Phase 1
 

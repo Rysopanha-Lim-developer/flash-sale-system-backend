@@ -10,16 +10,17 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-22)
+## Current phase (as of 2026-12-24)
 - Phase 0 (requirements): **done** 2026-12-14.
-- Phase 1 (naive version): **migration runner designed, not built yet**. The app code is still the Express "hello"
-  scaffold. `src/db/migrations/` exists but is empty, and the Dockerfile already copies it into the prod image.
+- Phase 1 (naive version): **in progress** since 2026-12-17 (migration design first, code from 2026-12-23).
+  Done: the DB pool and the first two migration files. **Next: the migration runner** (step 3). The Express app is
+  still the "hello" scaffold and does not use the pool yet.
 - Phase 1 goal: Express + Postgres in Docker Compose, one buy endpoint that counts winner rows and then inserts
   (two separate steps). Run k6 and show that it **oversells**. That is the "before" result.
 - Phase 1 next steps:
-  1. Install `pg` and `@types/pg`. Write `src/db/db.ts`: one exported `Pool`, settings from the env vars, password
-     read from the `POSTGRES_PASSWORD_FILE` file.
-  2. Write `001_create_events.sql` and `002_create_winners.sql` in `src/db/migrations/`.
+  1. ~~Install `pg` and `@types/pg`, write `src/db/db.ts`~~ **Done 2026-12-23** (`120aeab`).
+  2. ~~Write `001_create_events.sql` and `002_create_winners.sql`~~ **Done 2026-12-24** (`a00658d`). Passed a dry run
+     in psql (rolled back), so no database has these tables yet.
   3. Write the runner `src/db/migrate.ts` (steps in ADR 0014) and its npm scripts: `migrate` (tsx, dev) and one for
      production (`node dist/db/migrate.js`).
   4. Seed one event (separate from migrations).
@@ -35,11 +36,12 @@ Flash-sale-system/
 ├── backend/                  <- this repo (remote: origin/main)
 │   ├── src/
 │   │   ├── index.ts          Express 5 app: cors + json, GET / only, port 3000 (hard-coded)
-│   │   ├── db/migrations/    numbered SQL migration files (empty so far)
+│   │   ├── db/db.ts          the shared `pg` Pool (default export)
+│   │   ├── db/migrations/    numbered SQL files: 001_create_events, 002_create_winners
 │   │   └── k6/loadtest.ts    k6 warm-up script (GET /), run from the host
 │   ├── docs/adr/             Architecture Decision Records (index: README.md)
 │   ├── secrets/db_password.txt   Postgres password (git- and docker-ignored)
-│   ├── .env                  POSTGRES_USER, POSTGRES_DB, POSTGRES_URL (git- and docker-ignored)
+│   ├── .env                  POSTGRES_USER, POSTGRES_DB (git- and docker-ignored)
 │   ├── compose.yaml          services: backend + postgres, volume pgdata, secret db_password
 │   ├── compose.override.yaml dev: build target `dev`, port 3000:3000, `npm run dev`
 │   ├── compose.prod.yaml     prod: build target `prod`
@@ -58,7 +60,7 @@ host: k6 run src/k6/loadtest.ts
    npm run dev -> tsx watch src/index.ts
    env: POSTGRES_HOST=postgres, POSTGRES_PORT=5432, POSTGRES_DB, POSTGRES_USER,
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
-        |  (not wired yet: no pg driver, no DB code)
+        |  src/db/db.ts (pg Pool; index.ts does not import it yet)
         v
 [postgres container] postgres:18.7-alpine3.24, backend reaches it at postgres:5432 (compose network)
    dev only: also published to the host as 5432:5432 on all interfaces (Known issues #4)
@@ -74,7 +76,7 @@ host: k6 run src/k6/loadtest.ts
 | Language | TypeScript ^7.0 (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`) |
 | Dev runner | tsx watch |
 | Database | PostgreSQL 18.7 (Docker) |
-| DB access | raw `pg` with hand-written SQL in Phases 1-2 (not installed yet); Prisma or Drizzle chosen after Phase 2 |
+| DB access | raw `pg` ^8.23 with hand-written SQL in Phases 1-2; Prisma or Drizzle chosen after Phase 2 |
 | Load test | k6 (TS script, `@types/k6`) |
 | Containers | Docker + Compose (dev override, prod file) |
 | Later | DigitalOcean Droplets (Phase 3a), Cloudflare domain, Redis or Nginx only if data shows the need |
@@ -132,6 +134,9 @@ k6 run src/k6/loadtest.ts
   review it when that phase starts).
 - **Decided 2026-12-20:** the winner table is named `winners`, not `users` (renamed before any migration ran),
   so the name `users` stays free for the login table.
+- **Decided 2026-12-24:** `ticket_id` defaults to `gen_random_uuid()` (`uuidv7()` would expose the creation time).
+  `events.id` has no default: the seed inserts a fixed UUID so k6 knows the URL. No `ON DELETE CASCADE` on
+  `winners.event_id`: an event with winners cannot be deleted by accident.
 
 ## Migrations (decided 2026-12-18 to 2026-12-22, ADRs 0014-0015)
 - Numbered SQL files (`001_...sql`), applied once each, in order, by Panha's own runner, written in TypeScript
@@ -159,8 +164,8 @@ index in `docs/adr/README.md`.
    Tested: 263 MB, no typescript/tsx inside, `GET /` returns 200.
 2. ~~Dev container doesn't see code edits~~ **Fixed 2026-12-16:** `develop.watch` syncs `./src` (dev override).
    Only active while `docker compose up --watch` runs. `package.json` changes trigger a rebuild.
-3. **Deferred to Phase 1 (Panha fixes it while writing the DB connection):** `pg` won't read
-   `POSTGRES_PASSWORD_FILE`; the app must read the secret file itself. `POSTGRES_URL` in `.env` is unused.
+3. ~~`pg` won't read `POSTGRES_PASSWORD_FILE`~~ **Fixed 2026-12-23:** `src/db/db.ts` reads the secret file itself.
+   The unused `POSTGRES_URL` is gone from `.env`.
 4. ~~Postgres port not published~~ **Fixed 2026-12-16:** dev override publishes `5432:5432` (all interfaces).
    Panha's call: dev only, prod publishes no DB port. Localhost-only fix (`127.0.0.1:5432:5432`) is written as a
    comment in `compose.override.yaml`, not applied yet.

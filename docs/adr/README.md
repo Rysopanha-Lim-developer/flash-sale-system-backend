@@ -23,7 +23,7 @@ Each file records one decision: the context, the decision and its consequences. 
 | [0014](0014-migrations-own-runner-and-tracking-table.md) | Migrations: own runner, `schema_migrations` | Accepted | 1 |
 | [0015](0015-normalize-line-endings-before-hashing.md) | Normalize CRLF to LF before hashing | Accepted | 1 |
 | [0016](0016-docker-multi-stage-build-and-dev-watch.md) | Docker multi-stage build and dev watch | Accepted | setup |
-| [0017](0017-db-password-from-docker-secret-file.md) | DB password from a Docker secret file | Accepted (app side to build) | setup, 1 |
+| [0017](0017-db-password-from-docker-secret-file.md) | DB password from a Docker secret file | Accepted | setup, 1 |
 | [0018](0018-dev-only-postgres-port.md) | Postgres port published in dev only | Accepted | setup |
 | [0019](0019-separate-machine-for-load-tests.md) | Load tests on a separate machine | Accepted | 3a, 4 |
 
