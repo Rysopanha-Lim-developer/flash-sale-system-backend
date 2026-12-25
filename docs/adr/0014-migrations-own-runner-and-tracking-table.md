@@ -1,6 +1,6 @@
 # 0014. Schema migrations: numbered SQL files, own runner, `schema_migrations` tracking table
 
-- Status: Accepted
+- Status: Accepted (runner built 2026-12-25)
 - Date: 2026-12-18 (tracking table designed 2026-12-19, runner steps 2026-12-21, where it runs 2026-12-22)
 - Phase: 1
 

@@ -10,22 +10,23 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-24)
+## Current phase (as of 2026-12-25)
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **in progress** since 2026-12-17 (migration design first, code from 2026-12-23).
-  Done: the DB pool and the first two migration files. **Next: the migration runner** (step 3). The Express app is
-  still the "hello" scaffold and does not use the pool yet.
+  Done: the DB pool, the first two migration files and the migration runner. **Next: run `migrate` on the dev
+  database, then the seed** (step 4). The Express app is still the "hello" scaffold and does not use the pool yet.
 - Phase 1 goal: Express + Postgres in Docker Compose, one buy endpoint that counts winner rows and then inserts
   (two separate steps). Run k6 and show that it **oversells**. That is the "before" result.
 - Phase 1 next steps:
   1. ~~Install `pg` and `@types/pg`, write `src/db/db.ts`~~ **Done 2026-12-23** (`120aeab`).
   2. ~~Write `001_create_events.sql` and `002_create_winners.sql`~~ **Done 2026-12-24** (`a00658d`). Passed a dry run
      in psql (rolled back), so no database has these tables yet.
-  3. Write the runner `src/db/migrate.ts` (steps in ADR 0014) and its npm scripts: `migrate` (tsx, dev) and one for
-     production (`node dist/db/migrate.js`).
+  3. ~~Write the runner `src/db/migrate.ts` (steps in ADR 0014) and its npm scripts~~ **Done 2026-12-25**: `migrate`
+     (tsx, dev) and `migrate:prod` (`node dist/db/migrate.js`). Tested on temporary databases in the dev container and
+     the prod image; not run on the dev database yet.
   4. Seed one event (separate from migrations).
-  5. Check: `\dt` shows `events`, `winners` and `schema_migrations`; a second run applies nothing; the prod image
-     builds and contains `dist/db/migrations`.
+  5. Check on the dev database: `\dt` shows `events`, `winners` and `schema_migrations`; a second run applies nothing.
+     (Prod image checked 2026-12-25: it builds and `migrate:prod` applies both files.)
   6. Build `POST /events/:eventId/tickets`.
   7. Write the Phase 1 k6 script (arrival-rate executor) and check the DB for overselling.
 
@@ -37,6 +38,7 @@ Flash-sale-system/
 │   ├── src/
 │   │   ├── index.ts          Express 5 app: cors + json, GET / only, port 3000 (hard-coded)
 │   │   ├── db/db.ts          the shared `pg` Pool (default export)
+│   │   ├── db/migrate.ts     migration runner (`npm run migrate` / `migrate:prod`)
 │   │   ├── db/migrations/    numbered SQL files: 001_create_events, 002_create_winners
 │   │   └── k6/loadtest.ts    k6 warm-up script (GET /), run from the host
 │   ├── docs/adr/             Architecture Decision Records (index: README.md)
@@ -95,6 +97,15 @@ docker compose -f compose.yaml -f compose.prod.yaml up --build
 ```
 ```bash
 docker compose -f compose.yaml -f compose.prod.yaml up --build
+```
+Apply new migrations (the containers must be running; in prod, rebuild the image first or it has no new SQL files):
+```powershell
+docker compose exec backend npm run migrate
+docker compose -f compose.yaml -f compose.prod.yaml exec backend npm run migrate:prod
+```
+```bash
+docker compose exec backend npm run migrate
+docker compose -f compose.yaml -f compose.prod.yaml exec backend npm run migrate:prod
 ```
 psql inside the Postgres container (host tools can also use localhost:5432 in dev):
 ```powershell
