@@ -16,9 +16,9 @@ services:
     ports:
       # FIX (exposed port): "5432:5432" binds to 0.0.0.0, i.e. every network interface, so anyone on the
       # same Wi-Fi can reach Postgres while the dev stack runs. Prefix the host IP to listen on this laptop only:
-      #   - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5432:5432"
       # psql / the VS Code extension still connect via localhost:5432. Containers are unaffected: the backend
       # reaches the DB through the Compose network (postgres:5432), not through this published port.
-      - "5432:5432" # original line: swap it for the one above
+      # original line: swap it for the one above - "5432:5432" **DONE**
 
 

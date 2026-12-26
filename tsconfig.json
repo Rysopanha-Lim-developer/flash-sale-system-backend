@@ -33,9 +33,9 @@
     // "noPropertyAccessFromIndexSignature": true,
 
     // Path alias: "@/db/pool.js" -> src/db/pool.ts (types only; see CLAUDE.md for runtime)
-    "paths": {
-      "@/*": ["./src/*"]
-    },
+    // "paths": {
+    //   "@/*": ["./src/*"]
+    // },
 
     // Recommended Options
     "strict": true,

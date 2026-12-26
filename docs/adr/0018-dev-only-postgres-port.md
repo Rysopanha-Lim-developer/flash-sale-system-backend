@@ -1,6 +1,6 @@
 # 0018. Publish the Postgres port in dev only
 
-- Status: Accepted
+- Status: Accepted (localhost-only port applied 2026-12-26)
 - Date: 2026-12-16
 - Phase: setup before Phase 1
 
