@@ -10,11 +10,11 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-26)
+## Current phase (as of 2026-12-28)
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **in progress** since 2026-12-17 (migration design first, code from 2026-12-23).
-  Done: the DB pool, the migrations (applied on the dev database) and the seed. **Next: the buy endpoint** (step 6).
-  The Express app is still the "hello" scaffold and does not use the pool yet.
+  Done: the DB pool, the migrations (applied on the dev database), the seed and the buy endpoint.
+  **Next: the k6 benchmark script** (step 7).
 - Phase 1 goal: Express + Postgres in Docker Compose, one buy endpoint that counts winner rows and then inserts
   (two separate steps). Run k6 and show that it **oversells**. That is the "before" result.
 - Phase 1 next steps:
@@ -29,7 +29,9 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
      the database starts empty.
   5. ~~Check on the dev database~~ **Done 2026-12-26**: the three tables exist, a second `migrate` applies nothing,
      a second `seed` leaves one event. (Prod image checked 2026-12-25: `migrate:prod` applies both files.)
-  6. Build `POST /events/:eventId/tickets`.
+  6. ~~Build the buy endpoint~~ **Done 2026-12-28** (`8be5743`): `POST /api/events/:eventId/tickets` in `src/index.ts`
+     (the `/api` prefix is newer than ADR 0008). Tested one request at a time, including 999, 1,000 and 1,001 sold.
+     Not tested with simultaneous requests: that is step 7.
   7. Write the Phase 1 k6 script (arrival-rate executor) and check the DB for overselling.
 
 ## Repo layout
@@ -38,12 +40,12 @@ Two separate git repos sit side by side. There is no root repo and no shared com
 Flash-sale-system/
 ├── backend/                  <- this repo (remote: origin/main)
 │   ├── src/
-│   │   ├── index.ts          Express 5 app: cors + json, GET / only, port 3000 (hard-coded)
+│   │   ├── index.ts          Express 5 app: GET /api and the buy endpoint, port 3000 (hard-coded)
 │   │   ├── db/db.ts          the shared `pg` Pool (default export)
 │   │   ├── db/migrate.ts     migration runner (`npm run migrate` / `migrate:prod`)
 │   │   ├── db/seed.ts        inserts the one event, fixed UUID (`npm run seed`)
 │   │   ├── db/migrations/    numbered SQL files: 001_create_events, 002_create_winners
-│   │   └── k6/loadtest.ts    k6 warm-up script (GET /), run from the host
+│   │   └── k6/loadtest.ts    k6 warm-up script (GET /api), run from the host
 │   ├── docs/adr/             Architecture Decision Records (index: README.md)
 │   ├── secrets/db_password.txt   Postgres password (git- and docker-ignored)
 │   ├── .env                  POSTGRES_USER, POSTGRES_DB (git- and docker-ignored)
@@ -65,7 +67,7 @@ host: k6 run src/k6/loadtest.ts
    npm run dev -> tsx watch src/index.ts
    env: POSTGRES_HOST=postgres, POSTGRES_PORT=5432, POSTGRES_DB, POSTGRES_USER,
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
-        |  src/db/db.ts (pg Pool; index.ts does not import it yet)
+        |  src/db/db.ts (pg Pool, used by index.ts)
         v
 [postgres container] postgres:18.7-alpine3.24, backend reaches it at postgres:5432 (compose network)
    dev only: also published to the host on 127.0.0.1:5432 (this machine only)
@@ -87,7 +89,8 @@ host: k6 run src/k6/loadtest.ts
 | Later | DigitalOcean Droplets (Phase 3a), Cloudflare domain, Redis or Nginx only if data shows the need |
 
 ## Run it
-Dev (Compose merges `compose.yaml` + `compose.override.yaml` automatically; `--watch` syncs `src` edits):
+Dev (Compose merges `compose.yaml` + `compose.override.yaml` automatically; `--watch` syncs `src` edits
+and restarts the backend):
 ```powershell
 docker compose up --build --watch
 ```
@@ -155,5 +158,5 @@ Schema choices with no ADR (2026-12-24):
 - No `ON DELETE CASCADE` on `winners.event_id`: an event with winners cannot be deleted by accident.
 
 ## Known issues (open only; delete an entry once it is fixed)
-1. **The k6 script is a warm-up, not the benchmark.** It runs 100 VUs for 60 s on `GET /`. The benchmark in ADR 0006 needs
-   an arrival-rate executor and its own thresholds (Phase 1 step 7, after the endpoint).
+1. **The k6 script is a warm-up, not the benchmark.** It runs 100 VUs for 60 s on `GET /api`. The benchmark in ADR 0006
+   needs an arrival-rate executor and its own thresholds (Phase 1 step 7).
