@@ -27,6 +27,7 @@ Each file records one decision: the context, the decision and its consequences. 
 | [0018](0018-dev-only-postgres-port.md) | Postgres port published in dev only | Accepted | setup |
 | [0019](0019-separate-machine-for-load-tests.md) | Load tests on a separate machine | Accepted | 3a, 4 |
 | [0020](0020-relative-imports-no-path-alias.md) | Relative imports only, no `@/*` alias | Accepted | 1 |
+| [0021](0021-droplet-sizes-region-and-lifetime.md) | Phase 3a Droplets: sizes, Singapore, up January 3 to 6 | Accepted | 3a, 3b |
 
 ## Open decisions (no ADR yet)
 
@@ -36,7 +37,6 @@ Write an ADR for each one when it is made.
 |---|---|---|
 | Prisma or Drizzle | After Phase 2 | An ORM fits once the logic is correct |
 | Idempotency-keys table, or the unique constraint only | Phase 2 | Depends on how retries behave in the correct version |
-| VM tier and region | Phase 3a | Needed only when deploying for measurement |
 | Redis gatekeeper or in-memory pre-check | Phase 3b, only if data points to it | Not a given |
 | Queue and async writes | Phase 3b, only if data points to it | Not a given |
 | Nginx | Phase 3b or 4, only if needed | Not a given |

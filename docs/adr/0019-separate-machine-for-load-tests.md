@@ -1,6 +1,6 @@
 # 0019. Load tests run on a separate machine; minimal deployment in Phase 3a, hardening in Phase 4
 
-- Status: Accepted (VM tier and region decided at Phase 3a)
+- Status: Accepted (sizes, region and how long the Droplets stay up: see [0021](0021-droplet-sizes-region-and-lifetime.md))
 - Date: 2026-12-12
 - Phase: 3a, 4
 

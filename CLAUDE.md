@@ -83,7 +83,7 @@ host: k6 run src/k6/loadtest.ts
 | DB access | raw `pg` ^8.23 with hand-written SQL in Phases 1-2; Prisma or Drizzle chosen after Phase 2 |
 | Load test | k6 (TS script, `@types/k6`) |
 | Containers | Docker + Compose (dev override, prod file) |
-| Later | DigitalOcean Droplets (Phase 3a), Cloudflare domain, Redis or Nginx only if data shows the need |
+| Later | Two DigitalOcean Droplets in Singapore (Phase 3a, ADR 0021), Cloudflare domain, Redis or Nginx only if data shows the need |
 
 ## Run it
 Dev (Compose merges `compose.yaml` + `compose.override.yaml` automatically; `--watch` syncs `src` edits
@@ -147,7 +147,7 @@ Decisions live in `docs/adr/`, one per file (index: `docs/adr/README.md`, format
 here, so open the matching ADR before you write or review code:
 - Buy endpoint: 0005 (rules), 0007 (status codes), 0008 (URL and input), 0009 (retries), 0012 (Phase 1 count, then insert)
 - Tables and the ticket limit: 0010, 0011, 0013 (Phase 2 counter)
-- Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine)
+- Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine), 0021 (Droplets)
 - Migrations: 0014, 0015. Applied files are frozen: a change goes in a new numbered file.
 - Docker, secrets, ports: 0016, 0017, 0018
 - Imports: 0020 (relative with `.js`, no `@/` alias)
