@@ -11,6 +11,9 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
 ## Current phase (as of 2026-12-28)
+- **Sprint 2026-12-28 to 2027-01-10.** Finish line: Phase 3 (3a and 3b) plus the README with the numbers.
+  Phase 1 by 12-29, Phase 2 proven by 01-02, 3a by 01-04, 3b by 01-06, README by 01-08, then buffer.
+  Out of the sprint: login, bot protection, monitoring, backups, frontend, ORM.
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **in progress** since 2026-12-17 (migration design first, code from 2026-12-23).
   Done: the DB pool, the migrations (applied on the dev database), the seed and the buy endpoint.
