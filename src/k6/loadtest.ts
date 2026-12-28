@@ -1,23 +1,36 @@
 import http from "k6/http"
-import { sleep,check } from "k6"
-
+import { check } from "k6"
+import exec from "k6/execution"
 
 export const options = {
-  vus: 100,
-  duration: '60s',
+  scenarios: {
+    contacts: {
+      executor: 'constant-arrival-rate',
+      duration: '5s',
+      rate: 2000,
+      timeUnit: '1s',
+      preAllocatedVUs: 2000,
+      maxVUs: 4000,
+    },
+  },
   thresholds:{
-    http_req_duration: ['p(95)<500', 'p(99)<1000'],
-    // Less than 1% of requests may fail
-    http_req_failed: ['rate<0.01'],
-    // More than 99% of checks must pass
-    checks: ['rate>0.99'],
+    http_req_duration: ['p(90)<500', 'p(95)<1000'],
+    http_req_failed: ['rate<0.05'],
+    dropped_iterations: ['count==0']
   }
 };
 
+http.setResponseCallback(http.expectedStatuses(200, 422));
+
 export default function() {
-    const res = http.get("http://localhost:3000/api")
-    check(res, {
-      'status is 200': (r) => r.status === 200,
-    });
-    sleep(1)
+
+  const id = exec.scenario.iterationInTest;
+  const body = JSON.stringify({
+    userId: `user-${id+1}`
+  });
+  const params = {headers:{ "Content-Type": "application/json" }};
+  const res = http.post("http://localhost:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets", body, params);
+  check(res, {
+    'status is 200 or 422': (r) => [200, 422].includes(r.status),
+  });
 }
