@@ -83,8 +83,30 @@ the connections, the same load ran against copies of the backend with a temporar
 
 - **The app is not the cause.** The same code answered every request that reached it, and sold exactly 1,000 tickets.
 - **`tsx watch` is not the cause.** With the port on `127.0.0.1`, runs with and without it had no failures.
-- Why Docker Desktop on Windows closes connections when the port is on all addresses is not known.
 - Phase 1 used the same port setting, so its 2% of failures probably has the same cause. This was not tested.
+
+### The cause: `wslrelay.exe`
+
+With the old setting, two Windows programs listened on port 3000. Windows gives a connection to the most exact match, so
+k6's requests to `localhost` went through `wslrelay.exe`, a WSL program, and not through Docker's own program.
+
+| Setting | Listens on any address | Listens on localhost only | Who answers `localhost` |
+|---|---|---|---|
+| `3000:3000` | `com.docker.backend.exe` | `wslrelay.exe` | **`wslrelay.exe`** |
+| `127.0.0.1:3000:3000` | nobody | `com.docker.backend.exe` | **`com.docker.backend.exe`** |
+
+To test it without the app, the same load ran against a tiny server that always answers after 500 ms:
+
+| Path | Runs | Failed requests | p95 |
+|---|---|---|---|
+| Port on all addresses, called on `localhost`, `127.0.0.1` or `::1` (through `wslrelay`) | 8 | **3.1% to 6.8%** | 916 ms to 1.53 s |
+| Same container, called on the laptop's own network address (skips `wslrelay`) | 2 | **0%** | 501 ms |
+| Port on `127.0.0.1` only | 4 | **0%** | 501 ms |
+
+- **`wslrelay` drops connections and adds 0.4 to 1 second at p95.** Docker's program adds about 1 ms. The error was the
+  same `wsarecv` one.
+- Not known: why `wslrelay` copes badly with this load, and why the app lost 34% to 39% when the tiny server lost 3% to 7%.
+- This is about Docker Desktop on Windows. The Linux servers of Phase 3a have no `wslrelay`.
 
 ## Limits
 

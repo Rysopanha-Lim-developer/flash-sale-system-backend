@@ -63,7 +63,7 @@ host: k6 run src/k6/loadtest.ts
 [backend container]  node:26.15.0-alpine3.25, workdir /app-backend
    npm run dev -> tsx watch src/index.ts
    dev only: published on 127.0.0.1:3000. Keep the 127.0.0.1: on all addresses, 22% to 67% of k6 requests
-   failed on the laptop (docs/results/phase-2.md)
+   failed on the laptop, because wslrelay.exe answers localhost then (docs/results/phase-2.md)
    env: POSTGRES_HOST=postgres, POSTGRES_PORT=5432, POSTGRES_DB, POSTGRES_USER,
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
         |  src/db/db.ts (pg Pool, used by index.ts)
