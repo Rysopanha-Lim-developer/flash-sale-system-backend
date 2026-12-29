@@ -19,10 +19,11 @@ Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and af
 - Phase 2 (correct version): **done** 2026-12-29. It sold exactly 1,000 tickets in all 7 runs.
   With the port fixed (2 final runs) 0% failed, but p90 was 907 ms to 1.15 s on the laptop (target 500 ms).
   Numbers: `docs/results/phase-2.md`.
-- Before Phase 3a: split the buy endpoint into a controller and a service (no `req` or `res` in the service), as its own
-  commit, then run k6 again.
+- Controller/service split of the buy endpoint: **done** 2026-12-29. Same responses as Phase 2, and 2 k6 runs sold exactly
+  1,000 tickets with 0% failed (p90 956 ms cold, 826 ms warm).
 - Phase 3a steps (planned 01-03 to 01-04):
-  1. DigitalOcean: written answer on load testing our own Droplets, and billing set up.
+  1. DigitalOcean: SSH key and billing. Support allowed the load tests in writing on 2026-12-29, if they don't hurt
+     other customers.
   2. `seed:prod` (`node dist/db/seed.js`): it does not exist yet, and the prod database starts empty.
   3. Publish the backend port in prod, and make the k6 URL configurable.
   4. Measure Phase 1 (tag `phase-1`) and Phase 2 on two Droplets (ADR 0021).
@@ -34,7 +35,10 @@ Two separate git repos sit side by side. There is no root repo and no shared com
 Flash-sale-system/
 ├── backend/                  <- this repo (remote: origin/main)
 │   ├── src/
-│   │   ├── index.ts          Express 5 app: GET /api and the buy endpoint, port 3000 (hard-coded)
+│   │   ├── index.ts          Express 5 app: connects URLs to controllers, port 3000 (hard-coded)
+│   │   ├── controllers/      ticket.controller.ts: reads req, picks the status code, sends res (no SQL)
+│   │   ├── services/         ticket.service.ts: ticket rules, SQL, transaction (no req, res or status codes)
+│   │   ├── validations/      ticket.validation.ts: checks and trims the input
 │   │   ├── db/db.ts          the shared `pg` Pool (default export)
 │   │   ├── db/migrate.ts     migration runner (`npm run migrate` / `migrate:prod`)
 │   │   ├── db/seed.ts        inserts the one event, fixed UUID (`npm run seed`)
@@ -65,7 +69,7 @@ host: k6 run src/k6/loadtest.ts
    failed on the laptop, because wslrelay.exe answers localhost then (docs/results/phase-2.md)
    env: POSTGRES_HOST=postgres, POSTGRES_PORT=5432, POSTGRES_DB, POSTGRES_USER,
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
-        |  src/db/db.ts (pg Pool, used by index.ts)
+        |  src/db/db.ts (pg Pool, used by the ticket service)
         v
 [postgres container] postgres:18.7-alpine3.24, backend reaches it at postgres:5432 (compose network)
    dev only: also published to the host on 127.0.0.1:5432 (this machine only)
@@ -150,6 +154,7 @@ here, so open the matching ADR before you write or review code:
   0012 (Phase 1 count, then insert)
 - Tables and the ticket limit: 0010, 0011, 0013 (Phase 2 counter)
 - Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine), 0021 (Droplets)
+- Code layers (validation, service, controller): 0023
 - Migrations: 0014, 0015. Applied files are frozen: a change goes in a new numbered file.
 - Docker, secrets, ports: 0016, 0017, 0018
 - Imports: 0020 (relative with `.js`, no `@/` alias)

@@ -34,6 +34,7 @@ the text. I made or approved each decision, and I wrote the application code.
 | [0020](0020-relative-imports-no-path-alias.md) | Relative imports only, no `@/*` alias | Accepted | 1 |
 | [0021](0021-droplet-sizes-region-and-lifetime.md) | Phase 3a Droplets: sizes, Singapore, up January 3 to 6 | Accepted | 3a, 3b |
 | [0022](0022-same-user-requests-unique-constraint-only.md) | Same-user requests: unique constraint only | Accepted | 2 |
+| [0023](0023-split-buy-endpoint-into-layers.md) | Buy endpoint split: validation, service, controller | Accepted | before 3a |
 
 ## Open decisions (no ADR yet)
 
