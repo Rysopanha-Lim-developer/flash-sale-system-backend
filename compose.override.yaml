@@ -3,7 +3,7 @@ services:
     build:
       target: dev #change from 'dev' to 'prod' and put in the production compose
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     develop:
       watch:
         - action: sync+restart
