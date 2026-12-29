@@ -3,6 +3,11 @@
 Each file records one decision: the context, the decision and its consequences. Format and rules:
 [0001](0001-record-architecture-decisions.md).
 
+## AI assistance
+
+I used an AI assistant (Claude) for these records. It explained options, suggested some of the decisions and wrote most of
+the text. I made or approved each decision, and I wrote the application code.
+
 ## Decisions
 
 | # | Decision | Status | Phase |

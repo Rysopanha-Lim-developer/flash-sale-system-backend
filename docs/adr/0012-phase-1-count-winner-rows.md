@@ -23,6 +23,6 @@ The count and the insert are two separate steps, with no transaction or lock aro
 
 - Needs no extra column.
 - Under simultaneous requests several can pass step 2 before any insert happens, so more than 1,000 tickets get
-  sold. That is the expected result and the "before" number for the portfolio story.
+  sold. That is the expected result and the "before" number to compare Phase 2 with.
 - Each request counts rows, which gets slower as the table grows. This is not worth fixing here, because the
   approach is replaced in Phase 2.

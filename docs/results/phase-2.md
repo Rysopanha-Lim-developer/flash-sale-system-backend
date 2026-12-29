@@ -116,6 +116,13 @@ To test it without the app, the same load ran against a tiny server that always 
   ([ADR 0019](../adr/0019-separate-machine-for-load-tests.md)). The ticket count is valid either way.
 - k6 counts 200 and 422 together, so it cannot show how many winners never received their answer.
 
+## Who did what
+
+- **Me:** designed the transaction flow with the AI assistant's corrections, wrote the endpoint, made the 7 numbered runs,
+  reported the error, changed the port line, and confirmed which program was listening with each setting.
+- **AI assistant (Claude):** reviewed and tested the endpoint, and found a missing `return` that I then fixed. It also ran
+  the follow-up tests that isolated the port setting and `wslrelay.exe`, and wrote this file.
+
 ## Repeat it
 
 1. Keep the backend port on `127.0.0.1:3000:3000`, or the failures come back.

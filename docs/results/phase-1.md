@@ -50,7 +50,13 @@ Two more warm runs were made without saving the k6 output. Both sold about 1,057
 - The failed requests seen in run 1 were connections closed before a response (`wsarecv: An existing connection was
   forcibly closed by the remote host`). The backend logged no errors and its container turned away no connections, so
   Docker Desktop's port forwarding is the likely cause. This is not confirmed. Check it again in Phase 3a.
+  Phase 2 found a cause for the same error, see [phase-2.md](phase-2.md).
 - That warm-up causes the cold and warm difference is likely, but there are only two cold runs.
+
+## Who did what
+
+- **Me:** wrote the endpoint, adapted the k6 script from an example in the k6 docs, and ran the tests.
+- **AI assistant (Claude):** explained the k6 options, reviewed the code, read the results with me and wrote this file.
 
 ## Repeat it for Phase 2
 

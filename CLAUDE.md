@@ -2,7 +2,6 @@
 
 Learning project. Concert ticket rush: **1,000 tickets, 10,000 users arriving at once**. v1 is backend only.
 Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and after each fix.
-Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 
 ## How to work in this repo
 - Build the simplest version, measure it, then fix only what the measurement shows. Redis, queues, rate limiting

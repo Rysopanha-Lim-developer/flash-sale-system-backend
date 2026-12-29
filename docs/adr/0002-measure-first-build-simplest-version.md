@@ -6,9 +6,8 @@
 
 ## Context
 
-The goal is a flash sale that sells exactly 1,000 tickets to 10,000 users arriving at once. The portfolio
-story is "I found the bottleneck and fixed it", backed by before-and-after numbers, not "it handled 10k from
-day one". Common flash-sale designs reach for Redis, queues, rate limiting and Nginx up front. Adding them
+The goal is a flash sale that sells exactly 1,000 tickets to 10,000 users arriving at once, backed by
+before-and-after numbers. Common flash-sale designs reach for Redis, queues, rate limiting and Nginx up front. Adding them
 before any measurement would build solutions to problems that may not exist here, and would hide the
 "before" numbers.
 

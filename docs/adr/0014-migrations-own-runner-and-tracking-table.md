@@ -59,7 +59,8 @@ record in one transaction, and stop at the first failure.
    file passed, including "nothing to apply". Exit code 1 means any failure: an edited file, an SQL error or no
    connection.
 
-I chose two passes over one pass (check and apply in the same loop). One pass is simpler, but it can apply a new file
+My first design was one pass (check and apply in the same loop). An AI assistant (Claude) suggested two passes and
+explained the trade-off, and I switched. One pass is simpler, but it can apply a new file
 before it finds an edited one, for example when a teammate's branch adds `002` late and `003` was already
 applied and then edited.
 
