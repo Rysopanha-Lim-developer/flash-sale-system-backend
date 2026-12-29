@@ -19,7 +19,7 @@ Each file records one decision: the context, the decision and its consequences. 
 | [0010](0010-data-model-v1-events-and-winners.md) | Data model v1: `events` and `winners` | Accepted | 0, 1 |
 | [0011](0011-ticket-limit-counted-in-database.md) | Ticket limit counted in the database | Accepted | all |
 | [0012](0012-phase-1-count-winner-rows.md) | Phase 1: count rows, then insert | Accepted (Phase 1 only) | 1 |
-| [0013](0013-phase-2-remaining-counter-column.md) | Phase 2: guarded atomic `remaining` counter | Accepted (to build) | 2 |
+| [0013](0013-phase-2-remaining-counter-column.md) | Phase 2: guarded atomic `remaining` counter | Accepted | 2 |
 | [0014](0014-migrations-own-runner-and-tracking-table.md) | Migrations: own runner, `schema_migrations` | Accepted | 1 |
 | [0015](0015-normalize-line-endings-before-hashing.md) | Normalize CRLF to LF before hashing | Accepted | 1 |
 | [0016](0016-docker-multi-stage-build-and-dev-watch.md) | Docker multi-stage build and dev watch | Accepted | setup |
@@ -28,6 +28,7 @@ Each file records one decision: the context, the decision and its consequences. 
 | [0019](0019-separate-machine-for-load-tests.md) | Load tests on a separate machine | Accepted | 3a, 4 |
 | [0020](0020-relative-imports-no-path-alias.md) | Relative imports only, no `@/*` alias | Accepted | 1 |
 | [0021](0021-droplet-sizes-region-and-lifetime.md) | Phase 3a Droplets: sizes, Singapore, up January 3 to 6 | Accepted | 3a, 3b |
+| [0022](0022-same-user-requests-unique-constraint-only.md) | Same-user requests: unique constraint only | Accepted | 2 |
 
 ## Open decisions (no ADR yet)
 
@@ -36,7 +37,6 @@ Write an ADR for each one when it is made.
 | Decision | Decide at | Why then |
 |---|---|---|
 | Prisma or Drizzle | After Phase 2 | An ORM fits once the logic is correct |
-| Idempotency-keys table, or the unique constraint only | Phase 2 | Depends on how retries behave in the correct version |
 | Redis gatekeeper or in-memory pre-check | Phase 3b, only if data points to it | Not a given |
 | Queue and async writes | Phase 3b, only if data points to it | Not a given |
 | Nginx | Phase 3b or 4, only if needed | Not a given |

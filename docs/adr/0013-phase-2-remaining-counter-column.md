@@ -1,6 +1,6 @@
 # 0013. Phase 2: a `remaining` counter on `events`, lowered by a guarded atomic UPDATE
 
-- Status: Accepted (to be built in Phase 2)
+- Status: Accepted
 - Date: 2026-12-14
 - Phase: 2
 

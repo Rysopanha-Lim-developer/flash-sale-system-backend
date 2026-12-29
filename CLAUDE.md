@@ -10,24 +10,23 @@ Portfolio story: "I found the bottleneck and fixed it", backed by numbers.
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-28)
+## Current phase (as of 2026-12-29)
 - **Sprint 2026-12-28 to 2027-01-10.** Finish line: Phase 3 (3a and 3b) plus the README with the numbers.
   Phase 1 by 12-29, Phase 2 proven by 01-02, 3a by 01-04, 3b by 01-06, README by 01-08, then buffer.
   Out of the sprint: login, bot protection, monitoring, backups, frontend, ORM.
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **done** 2026-12-28. It oversold in all 6 recorded runs: 14 to 110 tickets too many.
   Numbers and how to repeat the test: `docs/results/phase-1.md`.
-- Phase 2 (correct version): **next**, not started. Goal: exactly 1,000 tickets in every run, with a `remaining`
-  counter and one transaction (ADR 0013).
-- Phase 2 next steps:
-  1. Empty `winners` first, or the new counter and the old rows will disagree.
-  2. Write migration 003: `remaining` on `events` plus `CHECK (remaining >= 0)`. The existing event row and
-     `src/db/seed.ts` both need a value for it.
-  3. Decide how two simultaneous requests from one user get the same ticket (ADR 0009), and write the ADR.
-  4. Change the buy endpoint to one transaction on one client: guarded UPDATE, then insert.
-  5. Prove it with the same k6 routine. Pass = exactly 1,000 rows, `remaining` = 0, no user with two tickets.
-     From migration 003 on, a reset must also set `remaining` back to 1,000.
-- For Phase 3a: there is no `seed:prod` yet, and the prod database starts empty.
+- Phase 2 (correct version): **done** 2026-12-29. It sold exactly 1,000 tickets in all 7 runs.
+  With the port fixed (2 final runs) 0% failed, but p90 was 907 ms to 1.15 s on the laptop (target 500 ms).
+  Numbers: `docs/results/phase-2.md`.
+- Before Phase 3a: split the buy endpoint into a controller and a service (no `req` or `res` in the service), as its own
+  commit, then run k6 again.
+- Phase 3a steps (planned 01-03 to 01-04):
+  1. DigitalOcean: written answer on load testing our own Droplets, and billing set up.
+  2. `seed:prod` (`node dist/db/seed.js`): it does not exist yet, and the prod database starts empty.
+  3. Publish the backend port in prod, and make the k6 URL configurable.
+  4. Measure Phase 1 (tag `phase-1`) and Phase 2 on two Droplets (ADR 0021).
 - The buy endpoint's URL is `/api/events/:eventId/tickets` (the `/api` prefix is newer than ADR 0008).
 
 ## Repo layout
@@ -40,14 +39,15 @@ Flash-sale-system/
 │   │   ├── db/db.ts          the shared `pg` Pool (default export)
 │   │   ├── db/migrate.ts     migration runner (`npm run migrate` / `migrate:prod`)
 │   │   ├── db/seed.ts        inserts the one event, fixed UUID (`npm run seed`)
-│   │   ├── db/migrations/    numbered SQL files: 001_create_events, 002_create_winners
+│   │   ├── db/migrations/    numbered SQL files: 001_create_events, 002_create_winners,
+│   │   │                     003_add_remainer_column (applied, so the misspelled name stays)
 │   │   └── k6/loadtest.ts    k6 benchmark: 2,000 requests/s for 5 s on the buy endpoint, run from the host
 │   ├── docs/adr/             Architecture Decision Records (index: README.md)
 │   ├── docs/results/         load test results per phase
 │   ├── secrets/db_password.txt   Postgres password (git- and docker-ignored)
 │   ├── .env                  POSTGRES_USER, POSTGRES_DB (git- and docker-ignored)
 │   ├── compose.yaml          services: backend + postgres, volume pgdata, secret db_password
-│   ├── compose.override.yaml dev: build target `dev`, port 3000:3000, `npm run dev`
+│   ├── compose.override.yaml dev: build target `dev`, port 127.0.0.1:3000:3000, `npm run dev`
 │   ├── compose.prod.yaml     prod: build target `prod`
 │   ├── Dockerfile            multi-stage: base -> dev (tsx watch) / prod (tsc build, node dist)
 │   ├── tsconfig.json         strict, nodenext, rootDir src -> outDir dist
@@ -62,6 +62,8 @@ host: k6 run src/k6/loadtest.ts
         v
 [backend container]  node:26.15.0-alpine3.25, workdir /app-backend
    npm run dev -> tsx watch src/index.ts
+   dev only: published on 127.0.0.1:3000. Keep the 127.0.0.1: on all addresses, 22% to 67% of k6 requests
+   failed on the laptop (docs/results/phase-2.md)
    env: POSTGRES_HOST=postgres, POSTGRES_PORT=5432, POSTGRES_DB, POSTGRES_USER,
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
         |  src/db/db.ts (pg Pool, used by index.ts)
@@ -124,17 +126,17 @@ docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```bash
 docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
-Load test from the host (the backend must be running). Empty `winners` before each run (this deletes all winner rows)
-and count it after, because k6 cannot see an oversell:
+Load test from the host (the backend must be running). Before each run, empty `winners` (this deletes all winner rows)
+and set `remaining` back to 1,000. Check both after, because k6 cannot see an oversell:
 ```powershell
-'TRUNCATE winners;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+'TRUNCATE winners; UPDATE events SET remaining = 1000;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 k6 run src/k6/loadtest.ts
-'SELECT count(*) FROM winners;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+'SELECT remaining, (SELECT count(*) FROM winners) AS winners FROM events;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 ```bash
-echo 'TRUNCATE winners;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+echo 'TRUNCATE winners; UPDATE events SET remaining = 1000;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 k6 run src/k6/loadtest.ts
-echo 'SELECT count(*) FROM winners;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+echo 'SELECT remaining, (SELECT count(*) FROM winners) AS winners FROM events;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
 ## Config and secrets
@@ -145,7 +147,8 @@ echo 'SELECT count(*) FROM winners;' | docker compose exec -T postgres sh -c 'ps
 ## Decisions: read the ADR, don't guess
 Decisions live in `docs/adr/`, one per file (index: `docs/adr/README.md`, format: ADR 0001). They are not repeated
 here, so open the matching ADR before you write or review code:
-- Buy endpoint: 0005 (rules), 0007 (status codes), 0008 (URL and input), 0009 (retries), 0012 (Phase 1 count, then insert)
+- Buy endpoint: 0005 (rules), 0007 (status codes), 0008 (URL and input), 0009 and 0022 (retries, double clicks),
+  0012 (Phase 1 count, then insert)
 - Tables and the ticket limit: 0010, 0011, 0013 (Phase 2 counter)
 - Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine), 0021 (Droplets)
 - Migrations: 0014, 0015. Applied files are frozen: a change goes in a new numbered file.
@@ -160,8 +163,4 @@ Schema choices with no ADR (2026-12-24):
 - No `ON DELETE CASCADE` on `winners.event_id`: an event with winners cannot be deleted by accident.
 
 ## Known issues (open only; delete an entry once it is fixed)
-1. **The buy endpoint oversells under load.** Expected in Phase 1 (ADR 0012); Phase 2 fixes it.
-2. **Two simultaneous requests from the same user:** the second can get a 500 (unique violation 23505) instead of the
-   same ticket. Phase 2 fixes it (ADR 0009).
-3. **About 2% of k6 requests fail on the laptop** with a closed connection. Docker Desktop's port forwarding is the
-   likely cause, not confirmed. Check again in Phase 3a.
+None.
