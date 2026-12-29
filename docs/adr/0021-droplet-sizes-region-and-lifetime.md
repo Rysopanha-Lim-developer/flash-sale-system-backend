@@ -36,4 +36,4 @@ setup time to save very little money.
 - The sizes must stay the same for every version we compare, or the numbers are not comparable.
 - The region does not change the k6 numbers, because k6 and the app are in the same data center.
 - Both sizes are offered in `SGP1` (checked 2026-12-28).
-- To verify before January 3: DigitalOcean allows load tests between my own Droplets (written answer from support).
+- To verify before January 3: DigitalOcean allows load tests between my own Droplets (asked support on 2026-12-28).

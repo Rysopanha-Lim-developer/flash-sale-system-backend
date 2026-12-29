@@ -1,0 +1,1 @@
+ALTER TABLE events ADD COLUMN remaining INTEGER NOT NULL DEFAULT 1000 CHECK(remaining >= 0);
