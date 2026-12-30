@@ -1,6 +1,6 @@
 # 0021. Phase 3a Droplets: sizes, Singapore region, kept up January 3 to 6
 
-- Status: Accepted
+- Status: Accepted (dates changed to January 1 to 4: see [0024](0024-droplets-up-january-1-to-4.md))
 - Date: 2026-12-28
 - Phase: 3a, 3b
 

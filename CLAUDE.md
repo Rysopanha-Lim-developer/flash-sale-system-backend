@@ -9,9 +9,9 @@ Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and af
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-29)
+## Current phase (as of 2026-12-30)
 - **Sprint 2026-12-28 to 2027-01-10.** Finish line: Phase 3 (3a and 3b) plus the README with the numbers.
-  Phase 1 by 12-29, Phase 2 proven by 01-02, 3a by 01-04, 3b by 01-06, README by 01-08, then buffer.
+  3a by 01-02, 3b by 01-04, README by 01-06, then buffer (dates moved two days earlier: ADR 0024).
   Out of the sprint: login, bot protection, monitoring, backups, frontend, ORM.
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **done** 2026-12-28. It oversold in all 6 recorded runs: 14 to 110 tickets too many.
@@ -21,12 +21,14 @@ Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and af
   Numbers: `docs/results/phase-2.md`.
 - Controller/service split of the buy endpoint: **done** 2026-12-29. Same responses as Phase 2, and 2 k6 runs sold exactly
   1,000 tickets with 0% failed (p90 956 ms cold, 826 ms warm).
-- Phase 3a steps (planned 01-03 to 01-04):
-  1. DigitalOcean: SSH key and billing. Support allowed the load tests in writing on 2026-12-29, if they don't hurt
-     other customers.
-  2. `seed:prod` (`node dist/db/seed.js`): it does not exist yet, and the prod database starts empty.
-  3. Publish the backend port in prod, and make the k6 URL configurable.
-  4. Measure Phase 1 (tag `phase-1`) and Phase 2 on two Droplets (ADR 0021).
+- Phase 3a steps (planned 01-01 to 01-02):
+  1. ~~DigitalOcean billing, SSH key, support's answer~~ **done** 2026-12-30. Support allowed the load tests in
+     writing on 2026-12-29, if they don't hurt other customers.
+  2. ~~`seed:prod`, the prod port and the k6 address~~ **done** 2026-12-30.
+  3. ~~Phase 1 version for the Droplet~~ **done** 2026-12-30: branch `phase-1-deploy` is the tag `phase-1` plus
+     `seed:prod` and the prod port. The buy code is unchanged, and it still oversells (1,004 in a laptop run).
+  4. Measure Phase 1 (`phase-1-deploy`) and Phase 2 (`main`) on two Droplets (ADR 0021, dates in ADR 0024).
+     k6 always runs from `main`. An empty prod database needs `migrate:prod`, then `seed:prod`.
 - The buy endpoint's URL is `/api/events/:eventId/tickets` (the `/api` prefix is newer than ADR 0008).
 
 ## Repo layout
@@ -41,17 +43,17 @@ Flash-sale-system/
 │   │   ├── validations/      ticket.validation.ts: checks and trims the input
 │   │   ├── db/db.ts          the shared `pg` Pool (default export)
 │   │   ├── db/migrate.ts     migration runner (`npm run migrate` / `migrate:prod`)
-│   │   ├── db/seed.ts        inserts the one event, fixed UUID (`npm run seed`)
+│   │   ├── db/seed.ts        inserts the one event, fixed UUID (`npm run seed` / `seed:prod`)
 │   │   ├── db/migrations/    numbered SQL files: 001_create_events, 002_create_winners,
 │   │   │                     003_add_remainer_column (applied, so the misspelled name stays)
-│   │   └── k6/loadtest.ts    k6 benchmark: 2,000 requests/s for 5 s on the buy endpoint, run from the host
+│   │   └── k6/loadtest.ts    k6 benchmark: 2,000 requests/s for 5 s on the buy endpoint, counts `tickets_sold`
 │   ├── docs/adr/             Architecture Decision Records (index: README.md)
 │   ├── docs/results/         load test results per phase
 │   ├── secrets/db_password.txt   Postgres password (git- and docker-ignored)
-│   ├── .env                  POSTGRES_USER, POSTGRES_DB (git- and docker-ignored)
+│   ├── .env                  POSTGRES_USER, POSTGRES_DB, APP_PRIVATE_IP (git- and docker-ignored)
 │   ├── compose.yaml          services: backend + postgres, volume pgdata, secret db_password
 │   ├── compose.override.yaml dev: build target `dev`, port 127.0.0.1:3000:3000, `npm run dev`
-│   ├── compose.prod.yaml     prod: build target `prod`
+│   ├── compose.prod.yaml     prod: build target `prod`, port ${APP_PRIVATE_IP}:3000:3000
 │   ├── Dockerfile            multi-stage: base -> dev (tsx watch) / prod (tsc build, node dist)
 │   ├── tsconfig.json         strict, nodenext, rootDir src -> outDir dist
 │   └── package.json          ESM ("type": "module")
@@ -61,12 +63,13 @@ Flash-sale-system/
 ## How the pieces connect
 ```
 host: k6 run src/k6/loadtest.ts
-        |  http://localhost:3000
+        |  http://127.0.0.1:3000 (another machine: -e APP_PRIVATE_IP=<app private IP>)
         v
 [backend container]  node:26.15.0-alpine3.25, workdir /app-backend
    npm run dev -> tsx watch src/index.ts
    dev only: published on 127.0.0.1:3000. Keep the 127.0.0.1: on all addresses, 22% to 67% of k6 requests
    failed on the laptop, because wslrelay.exe answers localhost then (docs/results/phase-2.md)
+   prod: published on APP_PRIVATE_IP only, so the port is not open on the Droplet's public IP
    env: POSTGRES_HOST=postgres, POSTGRES_PORT=5432, POSTGRES_DB, POSTGRES_USER,
         POSTGRES_PASSWORD_FILE=/run/secrets/db_password
         |  src/db/db.ts (pg Pool, used by the ticket service)
@@ -99,7 +102,7 @@ docker compose up --build --watch
 ```bash
 docker compose up --build --watch
 ```
-Prod build:
+Prod build (needs `APP_PRIVATE_IP` in `.env`: `127.0.0.1` on the laptop, the private IP on the app Droplet):
 ```powershell
 docker compose -f compose.yaml -f compose.prod.yaml up --build
 ```
@@ -118,9 +121,11 @@ docker compose -f compose.yaml -f compose.prod.yaml exec backend npm run migrate
 Seed the event (after migrating; safe to repeat):
 ```powershell
 docker compose exec backend npm run seed
+docker compose -f compose.yaml -f compose.prod.yaml exec backend npm run seed:prod
 ```
 ```bash
 docker compose exec backend npm run seed
+docker compose -f compose.yaml -f compose.prod.yaml exec backend npm run seed:prod
 ```
 psql inside the Postgres container (host tools can also use localhost:5432 in dev):
 ```powershell
@@ -130,7 +135,9 @@ docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 Load test from the host (the backend must be running). Before each run, empty `winners` (this deletes all winner rows)
-and set `remaining` back to 1,000. Check both after, because k6 cannot see an oversell:
+and set `remaining` back to 1,000. Without the reset every request gets 422 and all targets pass, so check that k6 shows
+`tickets_sold`. Check the database after too: it is the final proof.
+From another machine, add `-e APP_PRIVATE_IP=<app private IP>` to `k6 run` (k6 does not read `.env`):
 ```powershell
 'TRUNCATE winners; UPDATE events SET remaining = 1000;' | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 k6 run src/k6/loadtest.ts
@@ -144,6 +151,7 @@ echo 'SELECT remaining, (SELECT count(*) FROM winners) AS winners FROM events;' 
 
 ## Config and secrets
 - `.env` feeds Compose variable interpolation (`POSTGRES_DB`, `POSTGRES_USER` are required: `:?` syntax).
+  `APP_PRIVATE_IP` is required in prod only: without it, the port would be open on every address.
 - The password lives only in `secrets/db_password.txt` and is mounted at `/run/secrets/db_password`.
 - Never commit `.env` or `secrets/`, and never print their values.
 
@@ -153,7 +161,8 @@ here, so open the matching ADR before you write or review code:
 - Buy endpoint: 0005 (rules), 0007 (status codes), 0008 (URL and input), 0009 and 0022 (retries, double clicks),
   0012 (Phase 1 count, then insert)
 - Tables and the ticket limit: 0010, 0011, 0013 (Phase 2 counter)
-- Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine), 0021 (Droplets)
+- Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine), 0021 (Droplets),
+  0024 (Droplet dates)
 - Code layers (validation, service, controller): 0023
 - Migrations: 0014, 0015. Applied files are frozen: a change goes in a new numbered file.
 - Docker, secrets, ports: 0016, 0017, 0018
