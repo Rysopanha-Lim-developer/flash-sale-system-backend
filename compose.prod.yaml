@@ -2,3 +2,5 @@ services:
   backend:
     build:
       target: prod 
+    ports:
+      - "${APP_PRIVATE_IP:?set APP_PRIVATE_IP in .env}:3000:3000"
