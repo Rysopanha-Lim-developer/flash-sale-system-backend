@@ -1,6 +1,7 @@
 import http from "k6/http"
 import { check } from "k6"
 import exec from "k6/execution"
+import { Counter } from "k6/metrics"
 
 export const options = {
   scenarios: {
@@ -22,6 +23,9 @@ export const options = {
 
 http.setResponseCallback(http.expectedStatuses(200, 422));
 
+const APP_PRIVATE_IP = __ENV.APP_PRIVATE_IP || "127.0.0.1";
+const ticketsSold = new Counter("tickets_sold");
+
 export default function() {
 
   const id = exec.scenario.iterationInTest;
@@ -29,7 +33,8 @@ export default function() {
     userId: `user-${id+1}`
   });
   const params = {headers:{ "Content-Type": "application/json" }};
-  const res = http.post("http://localhost:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets", body, params);
+  const res = http.post(`http://${APP_PRIVATE_IP}:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets`, body, params);
+  if (res.status === 200) ticketsSold.add(1);
   check(res, {
     'status is 200 or 422': (r) => [200, 422].includes(r.status),
   });
