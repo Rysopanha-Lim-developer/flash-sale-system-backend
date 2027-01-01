@@ -36,6 +36,7 @@ the text. I made or approved each decision, and I wrote the application code.
 | [0022](0022-same-user-requests-unique-constraint-only.md) | Same-user requests: unique constraint only | Accepted | 2 |
 | [0023](0023-split-buy-endpoint-into-layers.md) | Buy endpoint split: validation, service, controller | Accepted | before 3a |
 | [0024](0024-droplets-up-january-1-to-4.md) | Phase 3a and 3b Droplets up January 1 to 4 | Accepted | 3a, 3b |
+| [0025](0025-droplets-up-from-december-31.md) | Phase 3a and 3b Droplets up from December 31 | Accepted | 3a, 3b |
 
 ## Open decisions (no ADR yet)
 

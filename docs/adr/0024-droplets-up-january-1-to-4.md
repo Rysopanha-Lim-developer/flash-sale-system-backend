@@ -1,6 +1,6 @@
 # 0024. Phase 3a and 3b Droplets stay up January 1 to 4
 
-- Status: Accepted
+- Status: Accepted (start date changed to December 31: see [0025](0025-droplets-up-from-december-31.md))
 - Date: 2026-12-30
 - Phase: 3a, 3b
 

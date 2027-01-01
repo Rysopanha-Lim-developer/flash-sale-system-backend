@@ -1,0 +1,152 @@
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40228->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40236->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40206->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40192->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40784->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40900->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40718->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40724->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:39034->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:39042->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40778->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40862->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40738->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40752->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40746->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40728->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:39028->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40914->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:39550->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40888->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40766->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40872->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:39822->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:39546->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40238->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:51Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:40216->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45780->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:46054->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:46038->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45794->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45720->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:48988->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:47840->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:48156->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:48166->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42112->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43788->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42108->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41336->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41828->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43154->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41722->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41220->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42200->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41390->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42694->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44488->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41822->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41176->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41182->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41200->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44052->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43258->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44066->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42530->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43654->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44330->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43136->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42444->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43312->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44332->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43084->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43644->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43922->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44006->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41932->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41942->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43630->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43164->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45402->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41714->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:41506->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45316->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43954->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45312->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43698->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43794->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43968->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45248->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43822->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43908->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43536->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45148->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45500->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43828->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:46456->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:43552->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44690->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:46444->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45602->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44692->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44806->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:46142->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45884->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44706->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45734->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45946->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44510->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42770->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44502->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:42942->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44814->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:45152->10.104.0.2:3000: read: connection reset by peer"
+time="2026-12-31T12:49:52Z" level=warning msg="Request Failed" error="Post \"http://10.104.0.2:3000/api/events/801368c6-11ac-4450-a71e-7f580cc490cd/tickets\": read tcp 10.104.0.3:44790->10.104.0.2:3000: read: connection reset by peer"
+
+
+  █ THRESHOLDS 
+
+    dropped_iterations
+    ✗ 'count==0' count=5236
+
+    http_req_duration
+    ✗ 'p(90)<500' p(90)=8.1s
+    ✗ 'p(95)<1000' p(95)=13.94s
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=2.18%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4765   279.550283/s
+    checks_succeeded...: 97.81% 4661 out of 4765
+    checks_failed......: 2.18%  104 out of 4765
+
+    ✗ status is 200 or 422
+      ↳  97% — ✓ 4661 / ✗ 104
+
+    CUSTOM
+    tickets_sold...................: 1180   69.227562/s
+
+    HTTP
+    http_req_duration..............: avg=4.74s min=741.67ms med=3.88s max=14.31s p(90)=8.1s  p(95)=13.94s
+      { expected_response:true }...: avg=4.54s min=741.67ms med=3.79s max=14.31s p(90)=7.99s p(95)=13.89s
+    http_req_failed................: 2.18%  104 out of 4765
+    http_reqs......................: 4765   279.550283/s
+
+    EXECUTION
+    dropped_iterations.............: 5236   307.182641/s
+    iteration_duration.............: avg=6.03s min=749.18ms med=4.91s max=16.28s p(90)=12.4s p(95)=15.01s
+    iterations.....................: 4765   279.550283/s
+    vus............................: 161    min=161         max=3657
+    vus_max........................: 3750   min=2000        max=3750
+
+    NETWORK
+    data_received..................: 1.5 MB 88 kB/s
+    data_sent......................: 957 kB 56 kB/s
+
+
+
+time="2026-12-31T12:49:55Z" level=error msg="thresholds on metrics 'dropped_iterations, http_req_duration' have been crossed"
+Total ticket = 1180

@@ -9,9 +9,9 @@ Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and af
 - Correctness before speed. "Never more than 1,000 tickets sold" has no tolerance.
 - Check version-specific behaviour against current docs: Node 26, Express 5, TypeScript 7, Postgres 18, k6.
 
-## Current phase (as of 2026-12-30)
+## Current phase (as of 2027-01-01)
 - **Sprint 2026-12-28 to 2027-01-10.** Finish line: Phase 3 (3a and 3b) plus the README with the numbers.
-  3a by 01-02, 3b by 01-04, README by 01-06, then buffer (dates moved two days earlier: ADR 0024).
+  3a by 01-02, 3b by 01-04, README by 01-06, then buffer (dates moved two days earlier: ADR 0024 and 0025).
   Out of the sprint: login, bot protection, monitoring, backups, frontend, ORM.
 - Phase 0 (requirements): **done** 2026-12-14.
 - Phase 1 (naive version): **done** 2026-12-28. It oversold in all 6 recorded runs: 14 to 110 tickets too many.
@@ -21,14 +21,15 @@ Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and af
   Numbers: `docs/results/phase-2.md`.
 - Controller/service split of the buy endpoint: **done** 2026-12-29. Same responses as Phase 2, and 2 k6 runs sold exactly
   1,000 tickets with 0% failed (p90 956 ms cold, 826 ms warm).
-- Phase 3a steps (planned 01-01 to 01-02):
-  1. ~~DigitalOcean billing, SSH key, support's answer~~ **done** 2026-12-30. Support allowed the load tests in
-     writing on 2026-12-29, if they don't hurt other customers.
-  2. ~~`seed:prod`, the prod port and the k6 address~~ **done** 2026-12-30.
-  3. ~~Phase 1 version for the Droplet~~ **done** 2026-12-30: branch `phase-1-deploy` is the tag `phase-1` plus
-     `seed:prod` and the prod port. The buy code is unchanged, and it still oversells (1,004 in a laptop run).
-  4. Measure Phase 1 (`phase-1-deploy`) and Phase 2 (`main`) on two Droplets (ADR 0021, dates in ADR 0024).
-     k6 always runs from `main`. An empty prod database needs `migrate:prod`, then `seed:prod`.
+- Phase 3a (measure on two Droplets): **done** 2027-01-01. Phase 1 (branch `phase-1-deploy`) oversold in all 5 runs: 142 to 198
+  tickets too many. Phase 2 (`main`) sold exactly 1,000 in all 3 runs with 0% failed, but p90 was 6.82 to 7.49 s.
+  Numbers: `docs/results/phase-3a.md`.
+- Phase 3b steps (planned 01-02 to 01-04):
+  1. Panha makes the first guess about the bottleneck, then it is reviewed.
+  2. Measure to check the guess. Record the app Droplet's CPU and memory too: Phase 3a did not.
+  3. Change one thing, then make 3 runs with the same script and Droplet sizes, and compare with Phase 2 in `phase-3a.md`.
+  4. Copy the result files and save the container logs, then destroy both Droplets on 01-04 (ADR 0025).
+- k6 always runs from `main`. An empty prod database needs `migrate:prod`, then `seed:prod`.
 - The buy endpoint's URL is `/api/events/:eventId/tickets` (the `/api` prefix is newer than ADR 0008).
 
 ## Repo layout
@@ -91,7 +92,8 @@ host: k6 run src/k6/loadtest.ts
 | DB access | raw `pg` ^8.23 with hand-written SQL in Phases 1-2; Prisma or Drizzle chosen after Phase 2 |
 | Load test | k6 (TS script, `@types/k6`) |
 | Containers | Docker + Compose (dev override, prod file) |
-| Later | Two DigitalOcean Droplets in Singapore (Phase 3a, ADR 0021), Cloudflare domain, Redis or Nginx only if data shows the need |
+| Load test servers | Two DigitalOcean Droplets in Singapore, until 2027-01-04 (ADR 0021, 0025) |
+| Later | Cloudflare domain, Redis or Nginx only if data shows the need |
 
 ## Run it
 Dev (Compose merges `compose.yaml` + `compose.override.yaml` automatically; `--watch` syncs `src` edits
@@ -162,7 +164,7 @@ here, so open the matching ADR before you write or review code:
   0012 (Phase 1 count, then insert)
 - Tables and the ticket limit: 0010, 0011, 0013 (Phase 2 counter)
 - Load test: 0006 (benchmark and targets), 0007 (what counts as a failure), 0019 (separate machine), 0021 (Droplets),
-  0024 (Droplet dates)
+  0024 and 0025 (Droplet dates)
 - Code layers (validation, service, controller): 0023
 - Migrations: 0014, 0015. Applied files are frozen: a change goes in a new numbered file.
 - Docker, secrets, ports: 0016, 0017, 0018

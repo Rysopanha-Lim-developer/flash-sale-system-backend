@@ -83,7 +83,8 @@ the connections, the same load ran against copies of the backend with a temporar
 
 - **The app is not the cause.** The same code answered every request that reached it, and sold exactly 1,000 tickets.
 - **`tsx watch` is not the cause.** With the port on `127.0.0.1`, runs with and without it had no failures.
-- Phase 1 used the same port setting, so its 2% of failures probably has the same cause. This was not tested.
+- Phase 1 used the same port setting, so its 2% of failures may have the same cause. This was not tested, and Phase 1 also
+  lost 1% to 3.5% on Linux servers without `wslrelay`, see [phase-3a.md](phase-3a.md).
 
 ### The cause: `wslrelay.exe`
 
