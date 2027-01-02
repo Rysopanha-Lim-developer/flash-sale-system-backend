@@ -1,0 +1,87 @@
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are enabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default "max_connections" ... 100
+postgres-1  | selecting default "shared_buffers" ... 128MB
+postgres-1  | selecting default time zone ... UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | sh: locale: not found
+postgres-1  | 2027-01-01 01:33:34.427 UTC [38] WARNING:  no usable system locales were found
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+postgres-1  | 
+postgres-1  | initdb: warning: enabling "trust" authentication for local connections
+postgres-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgres-1  | waiting for server to start....2027-01-01 01:33:35.327 UTC [44] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2027-01-01 01:33:35.328 UTC [44] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2027-01-01 01:33:35.337 UTC [50] LOG:  database system was shut down at 2027-01-01 01:33:35 UTC
+postgres-1  | 2027-01-01 01:33:35.342 UTC [44] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgres-1  | 
+postgres-1  | waiting for server to shut down....2027-01-01 01:33:35.510 UTC [44] LOG:  received fast shutdown request
+postgres-1  | 2027-01-01 01:33:35.511 UTC [44] LOG:  aborting any active transactions
+postgres-1  | 2027-01-01 01:33:35.524 UTC [44] LOG:  background worker "logical replication launcher" (PID 53) exited with exit code 1
+postgres-1  | 2027-01-01 01:33:35.525 UTC [48] LOG:  shutting down
+postgres-1  | 2027-01-01 01:33:35.526 UTC [48] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2027-01-01 01:33:35.558 UTC [48] LOG:  checkpoint complete: wrote 952 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.024 s, sync=0.007 s, total=0.034 s; sync files=303, longest=0.001 s, average=0.001 s; distance=4437 kB, estimate=4437 kB; lsn=0/1BCDBF8, redo lsn=0/1BCDBF8
+postgres-1  | 2027-01-01 01:33:35.578 UTC [44] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2027-01-01 01:33:35.641 UTC [1] LOG:  starting PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgres-1  | 2027-01-01 01:33:35.642 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2027-01-01 01:33:35.642 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2027-01-01 01:33:35.644 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2027-01-01 01:33:35.651 UTC [66] LOG:  database system was shut down at 2027-01-01 01:33:35 UTC
+postgres-1  | 2027-01-01 01:33:35.656 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2027-01-01 01:37:15.164 UTC [388] FATAL:  role "id" does not exist
+postgres-1  | 2027-01-01 01:37:26.152 UTC [409] FATAL:  role "-d" does not exist
+postgres-1  | 2027-01-01 01:38:35.655 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-01 01:38:46.516 UTC [64] LOG:  checkpoint complete: wrote 108 buffers (0.7%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=10.836 s, sync=0.002 s, total=10.862 s; sync files=63, longest=0.001 s, average=0.001 s; distance=637 kB, estimate=637 kB; lsn=0/1C6D290, redo lsn=0/1C6D200
+postgres-1  | 2027-01-01 01:39:01.008 UTC [555] FATAL:  role "-d" does not exist
+postgres-1  | 2027-01-01 01:39:47.558 UTC [628] FATAL:  role "-d" does not exist
+postgres-1  | 2027-01-01 01:43:35.617 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-01 01:43:39.893 UTC [64] LOG:  checkpoint complete: wrote 42 buffers (0.3%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.261 s, sync=0.004 s, total=4.276 s; sync files=12, longest=0.002 s, average=0.001 s; distance=476 kB, estimate=621 kB; lsn=0/1CE43D0, redo lsn=0/1CE4378
+postgres-1  | 2027-01-01 01:48:35.972 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-01 01:48:41.696 UTC [64] LOG:  checkpoint complete: wrote 57 buffers (0.3%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.719 s, sync=0.002 s, total=5.725 s; sync files=24, longest=0.001 s, average=0.001 s; distance=1169 kB, estimate=1169 kB; lsn=0/1E08B48, redo lsn=0/1E08AF0
+postgres-1  | 2027-01-01 01:53:35.733 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-01 01:53:36.945 UTC [64] LOG:  checkpoint complete: wrote 12 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=1.205 s, sync=0.004 s, total=1.212 s; sync files=14, longest=0.003 s, average=0.001 s; distance=64 kB, estimate=1059 kB; lsn=0/1E18D88, redo lsn=0/1E18D30
+postgres-1  | 2027-01-02 00:38:53.843 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 00:38:54.450 UTC [64] LOG:  checkpoint complete: wrote 6 buffers (0.0%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.604 s, sync=0.002 s, total=0.608 s; sync files=11, longest=0.001 s, average=0.001 s; distance=29 kB, estimate=956 kB; lsn=0/1E20268, redo lsn=0/1E201D8
+postgres-1  | 2027-01-02 00:43:53.534 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 00:43:53.741 UTC [64] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.202 s, sync=0.002 s, total=0.207 s; sync files=2, longest=0.002 s, average=0.001 s; distance=8 kB, estimate=861 kB; lsn=0/1E22450, redo lsn=0/1E223F8
+postgres-1  | 2027-01-02 00:48:53.766 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 00:48:53.974 UTC [64] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.202 s, sync=0.002 s, total=0.208 s; sync files=2, longest=0.001 s, average=0.001 s; distance=5 kB, estimate=775 kB; lsn=0/1E23B18, redo lsn=0/1E23AC0
+postgres-1  | 2027-01-02 01:03:54.134 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 01:03:58.452 UTC [64] LOG:  checkpoint complete: wrote 43 buffers (0.3%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.313 s, sync=0.002 s, total=4.318 s; sync files=13, longest=0.001 s, average=0.001 s; distance=564 kB, estimate=754 kB; lsn=0/1EB0D10, redo lsn=0/1EB0C80
+postgres-1  | 2027-01-02 01:23:54.566 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 01:23:55.478 UTC [64] LOG:  checkpoint complete: wrote 9 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.905 s, sync=0.004 s, total=0.912 s; sync files=13, longest=0.003 s, average=0.001 s; distance=46 kB, estimate=683 kB; lsn=0/1EBC658, redo lsn=0/1EBC600
+postgres-1  | 2027-01-02 01:28:54.566 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 01:28:56.980 UTC [64] LOG:  checkpoint complete: wrote 24 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=2.408 s, sync=0.004 s, total=2.415 s; sync files=20, longest=0.003 s, average=0.001 s; distance=579 kB, estimate=673 kB; lsn=0/1F4D538, redo lsn=0/1F4D4E0
+postgres-1  | 2027-01-02 02:33:55.739 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 02:34:00.972 UTC [64] LOG:  checkpoint complete: wrote 52 buffers (0.3%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=5.224 s, sync=0.003 s, total=5.233 s; sync files=23, longest=0.001 s, average=0.001 s; distance=1038 kB, estimate=1038 kB; lsn=0/2051100, redo lsn=0/20510A8
+postgres-1  | 2027-01-02 02:38:56.062 UTC [64] LOG:  checkpoint starting: time
+postgres-1  | 2027-01-02 02:39:00.581 UTC [64] LOG:  checkpoint complete: wrote 45 buffers (0.3%), wrote 2 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=4.515 s, sync=0.002 s, total=4.519 s; sync files=17, longest=0.001 s, average=0.001 s; distance=659 kB, estimate=1001 kB; lsn=0/20F6110, redo lsn=0/20F6080
+backend-1   | Server is running at http://localhost:3000

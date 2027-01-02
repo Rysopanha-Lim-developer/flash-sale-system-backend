@@ -1,0 +1,46 @@
+
+
+  █ THRESHOLDS 
+
+    dropped_iterations
+    ✗ 'count==0' count=5553
+
+    http_req_duration
+    ✗ 'p(90)<500' p(90)=5.93s
+    ✗ 'p(95)<1000' p(95)=6.49s
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 4449    481.870421/s
+    checks_succeeded...: 100.00% 4449 out of 4449
+    checks_failed......: 0.00%   0 out of 4449
+
+    ✓ status is 200 or 422
+
+    CUSTOM
+    tickets_sold...................: 1000   108.309827/s
+
+    HTTP
+    http_req_duration..............: avg=4.55s min=530.48ms med=4.67s max=8.04s p(90)=5.93s p(95)=6.49s
+      { expected_response:true }...: avg=4.55s min=530.48ms med=4.67s max=8.04s p(90)=5.93s p(95)=6.49s
+    http_req_failed................: 0.00%  0 out of 4449
+    http_reqs......................: 4449   481.870421/s
+
+    EXECUTION
+    dropped_iterations.............: 5553   601.44447/s
+    iteration_duration.............: avg=4.91s min=541.83ms med=4.69s max=8.6s  p(90)=7.08s p(95)=7.55s
+    iterations.....................: 4449   481.870421/s
+    vus............................: 36     min=36        max=3721
+    vus_max........................: 3765   min=2000      max=3765
+
+    NETWORK
+    data_received..................: 1.4 MB 157 kB/s
+    data_sent......................: 893 kB 97 kB/s
+
+
+
+time="2027-01-02T02:31:58Z" level=error msg="thresholds on metrics 'dropped_iterations, http_req_duration' have been crossed"

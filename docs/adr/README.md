@@ -37,6 +37,7 @@ the text. I made or approved each decision, and I wrote the application code.
 | [0023](0023-split-buy-endpoint-into-layers.md) | Buy endpoint split: validation, service, controller | Accepted | before 3a |
 | [0024](0024-droplets-up-january-1-to-4.md) | Phase 3a and 3b Droplets up January 1 to 4 | Accepted | 3a, 3b |
 | [0025](0025-droplets-up-from-december-31.md) | Phase 3a and 3b Droplets up from December 31 | Accepted | 3a, 3b |
+| [0026](0026-close-phase-3b-with-speed-target-missed.md) | Close Phase 3b with the speed target missed | Accepted | 3b |
 
 ## Open decisions (no ADR yet)
 
@@ -45,9 +46,9 @@ Write an ADR for each one when it is made.
 | Decision | Decide at | Why then |
 |---|---|---|
 | Prisma or Drizzle | After Phase 2 | An ORM fits once the logic is correct |
-| Redis gatekeeper or in-memory pre-check | Phase 3b, only if data points to it | Not a given |
-| Queue and async writes | Phase 3b, only if data points to it | Not a given |
-| Nginx | Phase 3b or 4, only if needed | Not a given |
-| Rate limiting design | Phase 3b or 4 | Conflicts with single-IP k6 traffic and users without login |
+| Redis gatekeeper or in-memory pre-check | Later, only if data points to it | Phase 3b did not ([0026](0026-close-phase-3b-with-speed-target-missed.md)) |
+| Queue and async writes | Later, only if data points to it | Phase 3b did not |
+| Nginx | Phase 4, only if needed | Phase 3b did not need it |
+| Rate limiting design | Phase 4 | Conflicts with single-IP k6 traffic and users without login |
 | Real auth and the `users` table | Phase 4 | Out of scope for v1 |
 | `.gitattributes` with `eol=lf` | When a `.sh` script runs in a container, or a machine without `autocrlf` commits | See [0015](0015-normalize-line-endings-before-hashing.md) |
