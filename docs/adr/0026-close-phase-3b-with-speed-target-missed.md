@@ -20,8 +20,8 @@ Redis, a queue and Nginx are not added. The data points to CPU time, and each of
 ## Consequences
 
 - Correctness is met: exactly 1,000 tickets in every run since Phase 2.
-- Reaching the target needs more CPU **and** several Node processes, because one process runs JavaScript on one core. Moving
-  Postgres to its own server is the other option. Neither has been tested.
+- Reaching the target needs several Node processes, each with its own CPU core, because one process runs JavaScript on one
+  core. Postgres needs its own CPU time too, on the same server or a separate one. None of this has been tested.
 - The Droplets can be destroyed as soon as the result files and logs are copied, at the latest on January 4
   ([0025](0025-droplets-up-from-december-31.md)).
 - The cause of the `connection reset by peer` failures stays open.
