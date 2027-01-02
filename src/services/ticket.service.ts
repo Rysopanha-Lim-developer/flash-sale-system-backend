@@ -11,14 +11,14 @@ export async function BuyTicketService(cleanUserId: string, cleanEventId: string
     const client = await pool.connect();
     try {
 
-        const { rows: EventRows } = await client.query<{ id: string; name: string }>(
+        const { rows: EventRows } = await client.query<{ id: string; name: string; remaining:number }>(
             `
-        SELECT id, name FROM events
+        SELECT id, name, remaining FROM events
         WHERE id = $1
         `, [cleanEventId]
         )
 
-        if (EventRows.length === 0) {
+        if (!EventRows[0]?.id) {
             return { ok: false, error: "Event not found." };
         }
 
@@ -26,6 +26,10 @@ export async function BuyTicketService(cleanUserId: string, cleanEventId: string
 
         if (winner) {
             return { ok: true, message: `Existed winner.`, ticketId: winner.ticket_id }
+        }
+
+        if(EventRows[0]?.remaining <= 0){
+            return { ok: true, message: "Ticket has ran out." };
         }
 
         try {
