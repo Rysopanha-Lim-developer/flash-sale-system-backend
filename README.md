@@ -1,5 +1,8 @@
 # Flash Sale System (backend)
 
+> **A learning project.** I built it to learn how systems behave when thousands of people want the same thing at once. I wrote the
+> code myself and used an AI assistant as a mentor ([how](#how-i-used-ai-to-learn)).
+
 This project simulates a flash sale: 1,000 concert tickets, and a load test planned for 10,000 buyers within 5 seconds
 (2,000 requests per second). **The first version sold too many: in every test, 142 to 198 people got a ticket that didn't
 exist.**
@@ -130,11 +133,12 @@ Before you test again, empty the sale:
 docker compose exec postgres psql -U flashsale -d flashsale -c "TRUNCATE winners; UPDATE events SET remaining = 1000;"
 ```
 
-## Who did what
+## How I used AI to learn
 
-I built this as a learning project, with an AI assistant (Claude) as mentor and reviewer.
+I worked with an AI assistant (Claude) the way I would work with a mentor: I tried first, then asked for hints, reviews and
+explanations.
 
-- **Me:** the design of the endpoint, the tables and the buying flow, all the application code, the servers, every test run in
-  the tables above, and the ideas behind both speed fixes.
-- **AI assistant:** corrections and hints for the design, code reviews and extra tests, which found several bugs that I then
-  fixed, the analysis of the measurements, and most of the text in the docs and this README.
+- **What I did:** designed the endpoint, the tables and the buying flow, wrote all the application code, set up the servers,
+  made every test run in the tables above, and had the ideas behind both speed fixes.
+- **What the AI did:** gave corrections and hints for the design, reviewed my code, ran extra tests that found several bugs
+  (I fixed them), analysed the measurements, and wrote most of the text in the docs and this README.
