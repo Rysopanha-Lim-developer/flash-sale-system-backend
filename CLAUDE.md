@@ -27,9 +27,9 @@ Goal: sell exactly 1,000 tickets, then prove it with k6 load tests before and af
 - Phase 3b (find and reduce the bottleneck): **done** 2027-01-02. The app Droplet's single CPU is full, shared by Node and
   Postgres. Two fixes removed queries: p90 went from 7.49 s to 5.46 s, and every run sold exactly 1,000. The 500 ms target is
   still missed, and ADR 0026 says why it stops here. Numbers: `docs/results/phase-3b.md`.
-- Next steps (README by 01-06):
-  1. Copy the last logs to the laptop, then destroy both Droplets (01-04 at the latest).
-  2. README: the problem, the numbers per phase, a diagram, how to run it, next steps.
+- Both Droplets were destroyed on 2027-01-02. All result files and logs are in `docs/results/`.
+- Next: Phase 4 after the sprint: Zod, login with JWT, several Node processes behind Nginx. Caching only if a test shows the
+  need. Most of it can be built on the laptop. Servers are only needed to measure again or to go online.
 - k6 always runs from `main`. An empty prod database needs `migrate:prod`, then `seed:prod`.
 - The buy endpoint's URL is `/api/events/:eventId/tickets` (the `/api` prefix is newer than ADR 0008).
 
@@ -93,7 +93,7 @@ host: k6 run src/k6/loadtest.ts
 | DB access | raw `pg` ^8.23 with hand-written SQL in Phases 1-2; Prisma or Drizzle chosen after Phase 2 |
 | Load test | k6 (TS script, `@types/k6`) |
 | Containers | Docker + Compose (dev override, prod file) |
-| Load test servers | Two DigitalOcean Droplets in Singapore, until 2027-01-04 (ADR 0021, 0025) |
+| Load test servers | Two DigitalOcean Droplets in Singapore, destroyed 2027-01-02 (ADR 0021, 0025) |
 | Later | Cloudflare domain, Redis or Nginx only if data shows the need |
 
 ## Run it

@@ -89,13 +89,6 @@ try {
             client.release();
         }
     }
-
-
-    console.log(MIGRATIONS_DIR)
-    console.log(MIGRATIONS_FILES_ENTRY)
-    console.log(MIGRATIONS_FILES_NAME)
-    console.log(MIGRATIONS_FILES_PATH)
-    console.log(rows)
 } catch (error) {
     throw error;
 }finally{
